@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandla Jahnavi | Java Full Stack Developer</title>
+    <meta name="description" content="Portfolio of Mandla Jahnavi - Java Full Stack Developer skilled in Core Java, Spring Boot, Hibernate, MySQL, HTML5, CSS3, and JavaScript.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono for IDE accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ide: {
+                            950: '#090D16',
+                            900: '#0F1624',
+                            800: '#172033',
+                            700: '#1E293B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom subtle scrollbar & print styles for clean PDF generation */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-resume, #printable-resume * {
+                visibility: visible;
+            }
+            #printable-resume {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Sticky IDE-Inspired Navigation Header -->
+    <header class="sticky top-0 z-40 bg-ide-950/95 backdrop-blur-md border-b border-slate-800/90 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-ide-950 flex items-center justify-center font-mono font-bold text-sm tracking-wider shadow-sm group-hover:scale-105 transition-transform">
+                        &lt;MJ/&gt;
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-white text-sm sm:text-base leading-tight">Mandla Jahnavi</span>
+                        <span class="text-[11px] font-mono text-emerald-400 hidden sm:inline">Java Full Stack Developer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-emerald-400 transition-colors">Skills</a>
+                    <a href="#experience" class="hover:text-emerald-400 transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+                    <a href="#education" class="hover:text-emerald-400 transition-colors">Education</a>
+                    <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Direct Clickable Action Links & Mobile Toggle -->
+                <div class="flex items-center gap-2">
+                    <!-- Direct LinkedIn Redirect Button -->
+                    <a href="https://www.linkedin.com/in/mandla-jahnavi-104a80271/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">LinkedIn</span>
+                    </a>
+
+                    <!-- Direct GitHub Redirect Button -->
+                    <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ide-800 hover:bg-slate-700 text-white border border-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">GitHub</span>
+                    </a>
+
+                    <!-- Resume Modal / Download Trigger -->
+                    <button onclick="openResumeModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-ide-950 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>Resume</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden p-2 rounded-xl text-slate-300 hover:bg-ide-800 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-ide-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-ide-800 hover:text-emerald-400">About</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-ide-800 hover:text-emerald-400">Skills</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-ide-800 hover:text-emerald-400">Experience</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-ide-800 hover:text-emerald-400">Projects</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-ide-800 hover:text-emerald-400">Education</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-ide-800 hover:text-emerald-400">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section (Sleek IDE Dark Midnight & Indigo-Emerald Theme) -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-br from-ide-950 via-ide-900 to-indigo-950 text-white py-16 sm:py-24">
+        <!-- Decorative IDE Grid & Glow -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Intro & Prominent Clickable Redirect Buttons -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>System.out.println("Open to Java Full Stack Roles");</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                            Mandla Jahnavi
+                        </h1>
+                        <p class="text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300">
+                            Java Full Stack Developer
+                        </p>
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Java Full Stack Developer skilled in <span class="text-emerald-300 font-medium">Core Java, JDBC, Servlets, JSP, Spring Boot, Hibernate (JPA), and MySQL</span> with a strong foundation in MVC architecture. Experienced in building end-to-end web applications, designing relational databases, and developing responsive user interfaces.
+                    </p>
+
+                    <!-- Prominent Clickable Redirect Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <!-- Direct GitHub Button -->
+                        <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-ide-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
+                            <i data-lucide="github" class="w-5 h-5 text-emerald-400"></i>
+                            <span>GitHub</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+
+                        <!-- Direct LinkedIn Button -->
+                        <a href="https://www.linkedin.com/in/mandla-jahnavi-104a80271/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            <span>LinkedIn</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-blue-200"></i>
+                        </a>
+
+                        <!-- Direct Attached PDF Resume Link -->
+                        <a href="Mandla Jahnavi - Java Full Stack Developer Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-400 hover:from-emerald-400 hover:to-cyan-300 text-ide-950 font-bold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            <span>Download Resume (PDF)</span>
+                        </a>
+
+                        <!-- Interactive Formatted Resume Preview Button -->
+                        <button onclick="openResumeModal()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm sm:text-base transition-all cursor-pointer">
+                            <i data-lucide="eye" class="w-5 h-5 text-cyan-300"></i>
+                            <span>View Formatted Resume</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: IDE Window Style Developer Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-ide-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl">
+                        <!-- IDE Window Titlebar -->
+                        <div class="bg-ide-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 font-mono text-xs text-slate-400">DeveloperProfile.java</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-emerald-400">UTF-8</span>
+                        </div>
+
+                        <div class="p-6 sm:p-7 space-y-5">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                                <div>
+                                    <p class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">@Component</p>
+                                    <h2 class="text-lg font-bold text-white mt-0.5">Contact & Quick Links</h2>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-3.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span>Tadipatri, Andhra Pradesh, India</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="phone" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                    <a href="tel:+919494670949" class="hover:text-white transition-colors">+91 9494670949</a>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="mail" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                    <a href="mailto:jahnavimandla123@gmail.com" class="hover:text-white transition-colors break-all">jahnavimandla123@gmail.com</a>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i data-lucide="briefcase" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                    <span>Intern at Tap Academy (Jan 2025 – Present)</span>
+                                </li>
+                            </ul>
+
+                            <div class="pt-3 border-t border-slate-800 grid grid-cols-2 gap-3">
+                                <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-ide-800 hover:bg-slate-700 text-white border border-slate-600/80 text-xs sm:text-sm font-semibold transition-colors">
+                                    <i data-lucide="github" class="w-4 h-4 text-emerald-400"></i>
+                                    <span>github.com/jahnavimandla</span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/mandla-jahnavi-104a80271/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-indigo-600/30 hover:bg-indigo-600 text-indigo-200 hover:text-white border border-indigo-500/40 text-xs sm:text-sm font-semibold transition-colors">
+                                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                    <span>in/mandla-jahnavi</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Summary / About Section -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600">// About Me</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Professional Summary</h2>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Java Full Stack Developer skilled in Core Java, JDBC, Servlets, JSP, Spring Boot, Hibernate (JPA), and MySQL with a strong foundation in MVC architecture. Experienced in building end-to-end web applications, designing relational databases, and developing responsive user interfaces using HTML, CSS, and JavaScript. Adept at debugging, API integration, and writing clean, maintainable code.
+                </p>
+            </div>
+
+            <!-- Interests & Core Strengths -->
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200/70 flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-emerald-100 text-emerald-700 shrink-0">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900 text-sm sm:text-base">Full-Stack MVC Architecture</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">End-to-end Spring Boot & Hibernate backends integrated with responsive frontends.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200/70 flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-indigo-100 text-indigo-700 shrink-0">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900 text-sm sm:text-base">Web Designing & UI/UX</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Passionate about clean digital graphic layouts, usability, and responsive interfaces.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-cyan-50/50 border border-cyan-200/70 flex items-start gap-3.5">
+                    <div class="p-2.5 rounded-xl bg-cyan-100 text-cyan-700 shrink-0">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-900 text-sm sm:text-base">Emerging Technologies</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Continuous learner exploring Machine Learning security and modern enterprise tooling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-16 sm:py-20 bg-slate-100/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600">// Tech Stack</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Technical Skills</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Category 1: Programming Languages -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Programming Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200/70 text-sm font-medium">Core Java (OOP, Collections, Exception Handling)</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">Python</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">SQL</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Backend & Frameworks -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <i data-lucide="server" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Backend & Frameworks</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200/70 text-sm font-medium">Spring Boot</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200/70 text-sm font-medium">Hibernate (JPA)</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">JDBC</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">Servlets</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">JSP</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">MVC Architecture</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Frontend & Web Technologies -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                            <i data-lucide="layout" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Frontend & Web Technologies</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-900 border border-indigo-200/70 text-sm font-medium">HTML5</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-900 border border-indigo-200/70 text-sm font-medium">CSS3</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-900 border border-indigo-200/70 text-sm font-medium">JavaScript</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">Responsive UI Design</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Databases & Developer Tools -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-cyan-300 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-lg">Databases & Developer Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-cyan-50 text-cyan-900 border border-cyan-200/70 text-sm font-medium">MySQL</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">MySQL Connector/J</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">Git</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">GitHub</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">Eclipse IDE</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-medium">VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600">// Career Journey</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Experience</h2>
+            </div>
+
+            <div class="relative pl-6 sm:pl-8 border-l-2 border-emerald-500 space-y-8">
+                <div class="relative bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <!-- Timeline Dot -->
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Java Full Stack Developer Intern</h3>
+                            <p class="text-emerald-700 font-semibold text-base mt-0.5">Tap Academy</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold self-start sm:self-auto">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                            Jan 2025 – Present
+                        </span>
+                    </div>
+
+                    <ul class="mt-5 space-y-3 text-slate-700 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Designed and developed dynamic full-stack web applications using <strong>Core Java, Spring Boot, Hibernate, HTML, CSS, JavaScript, and MySQL</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Built and integrated <strong>RESTful APIs</strong> and backend services following <strong>MVC architectural patterns</strong> to connect responsive front-end interfaces with relational databases.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Optimized <strong>SQL queries</strong> and relational database schemas to improve data retrieval efficiency and application reliability.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <span>Strengthened debugging, unit testing, and problem-solving skills through hands-on full-stack development sprints and continuous coding practice.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="py-16 sm:py-20 bg-slate-100/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600">// Portfolio Work</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Featured Projects</h2>
+                </div>
+                <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 hover:text-emerald-600 transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>View More on GitHub</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Project 1: Food Delivery Application (Swiggy Clone) -->
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-gradient-to-r from-ide-900 via-indigo-950 to-emerald-900 p-6 text-white">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 font-mono text-xs font-semibold">Full Stack Web App</span>
+                            <i data-lucide="utensils" class="w-6 h-6 text-emerald-300"></i>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-4">Food Delivery Application (Swiggy Clone)</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1">Multi-Role End-to-End Ordering & Delivery Platform</p>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-semibold">Java</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-semibold">Spring Boot</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-semibold">Hibernate</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200/70 text-xs font-semibold">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-xs font-semibold">HTML</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-xs font-semibold">CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-xs font-semibold">JavaScript</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                                    <span>Engineered a multi-role full-stack food delivery platform supporting <strong>Customer, Restaurant, Delivery Partner, and Admin</strong> workflows.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                                    <span>Implemented customer features including restaurant browsing, menu filtering, cart management, order placement, online payments, and real-time order tracking.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                                    <span>Built dedicated dashboards for restaurant partners to manage menus and order statuses, delivery partners to accept orders and update transit progress, and admins to oversee users, orders, and platform analytics.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-emerald-600 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>Source Code on GitHub</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Enhancing Cyber Resilience in Distribution Systems -->
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-gradient-to-r from-ide-950 via-slate-900 to-indigo-950 p-6 text-white">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-cyan-400/20 text-cyan-200 font-mono text-xs font-semibold">Machine Learning & Security</span>
+                            <i data-lucide="shield-alert" class="w-6 h-6 text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold mt-4">Enhancing Cyber Resilience in Distribution Systems</h3>
+                        <p class="text-indigo-200 text-xs sm:text-sm mt-1">Smart Grid & SCADA Anomaly Detection Framework</p>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-xs font-semibold">Python</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 text-xs font-semibold">Machine Learning</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200/70 text-xs font-semibold">Smart Grid Security</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200/70 text-xs font-semibold">SCADA Networks</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
+                                    <span>Developed a machine learning-based anomaly detection framework to protect modern power distribution systems and <strong>SCADA networks</strong> against cyberattacks.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
+                                    <span>Trained classification models to distinguish malicious cyber intrusions from natural system faults with high accuracy.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 mt-2 shrink-0"></span>
+                                    <span>Implemented real-time threat alerting mechanisms to enhance grid reliability, minimize system downtime, and improve operational resilience.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-emerald-600 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                                <span>Explore on GitHub</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Additional Info Section -->
+    <section id="education" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-600">// Academic Background</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- MCA -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Sep 2022 – Jan 2024</span>
+                            <span class="px-3 py-1 rounded-full bg-ide-900 text-emerald-300 font-mono text-xs font-bold">CGPA: 8.62</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Master of Computer Applications (MCA)</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">Annamacharya PG College of Computer Studies (JNTU)</p>
+                    </div>
+                </div>
+
+                <!-- B.Sc. (Updated to Jun 2019 – Mar 2022) -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Jun 2019 – Mar 2022</span>
+                            <span class="px-3 py-1 rounded-full bg-ide-900 text-cyan-300 font-mono text-xs font-bold">CGPA: 8.92</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Bachelor of Science (B.Sc.)</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">Sri Krishnadevaraya University</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information / Interests Banner -->
+            <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-ide-950 via-ide-900 to-indigo-950 text-white border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Additional Information & Interests</p>
+                    <p class="text-sm sm:text-base text-slate-200 mt-1">
+                        Web Designing • UI/UX & Digital Graphic Layout • Exploring Emerging Technologies
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-xs font-medium">Web Designing</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium">UI/UX Layout</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-xs font-medium">Emerging Tech</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-ide-950 text-slate-300 py-14 sm:py-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+                <div class="lg:col-span-6 space-y-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Let's Connect</h2>
+                    <p class="text-slate-400 text-sm sm:text-base max-w-lg leading-relaxed">
+                        Looking for a dedicated Java Full Stack Developer? Feel free to reach out via email, phone, or connect directly on LinkedIn and GitHub.
+                    </p>
+
+                    <!-- Prominent Clickable Redirect Buttons in Footer -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ide-800 hover:bg-slate-700 text-white border border-slate-700 text-sm font-semibold transition-all">
+                            <i data-lucide="github" class="w-4 h-4 text-emerald-400"></i>
+                            <span>GitHub</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/mandla-jahnavi-104a80271/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-sm font-semibold transition-all">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                            <span>LinkedIn</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-200"></i>
+                        </a>
+
+                        <a href="Mandla Jahnavi - Java Full Stack Developer Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-ide-950 text-sm font-bold transition-all">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                            <span>Resume PDF</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-ide-900 border border-slate-800">
+                        <p class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">Email</p>
+                        <a href="mailto:jahnavimandla123@gmail.com" class="text-white font-medium text-sm mt-1 block hover:text-emerald-300 break-all">
+                            jahnavimandla123@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-ide-900 border border-slate-800">
+                        <p class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">Phone</p>
+                        <a href="tel:+919494670949" class="text-white font-medium text-sm mt-1 block hover:text-emerald-300">
+                            +91 9494670949
+                        </a>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-ide-900 border border-slate-800 sm:col-span-2">
+                        <p class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">Location</p>
+                        <p class="text-white font-medium text-sm mt-1">
+                            Tadipatri, Andhra Pradesh, India
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2025 Mandla Jahnavi. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="https://www.linkedin.com/in/mandla-jahnavi-104a80271/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">LinkedIn</a>
+                    <span>•</span>
+                    <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">GitHub</a>
+                    <span>•</span>
+                    <a href="Mandla Jahnavi - Java Full Stack Developer Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Resume</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Formatted Resume Modal (Works Everywhere + Print/Save as PDF) -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden bg-ide-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+            <!-- Modal Top Action Bar -->
+            <div class="no-print bg-ide-950 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-5 h-5 text-emerald-400"></i>
+                    <span class="font-semibold text-sm sm:text-base">Mandla Jahnavi — Resume</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="Mandla Jahnavi - Java Full Stack Developer Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-ide-950 text-xs sm:text-sm font-bold transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Open Attached PDF</span>
+                    </a>
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print / Save PDF</span>
+                    </button>
+                    <button onclick="closeResumeModal()" aria-label="Close Resume Modal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Formatted Resume Document -->
+            <div id="printable-resume" class="p-6 sm:p-10 text-slate-800 space-y-5 text-sm leading-relaxed">
+                <!-- Resume Header -->
+                <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">MANDLA JAHNAVI</h1>
+                        <p class="text-base font-semibold text-emerald-700">Java Full Stack Developer</p>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 sm:text-right space-y-0.5">
+                        <p>Tadipatri, Andhra Pradesh | +91 9494670949</p>
+                        <p><a href="mailto:jahnavimandla123@gmail.com" class="text-indigo-700 underline">jahnavimandla123@gmail.com</a></p>
+                        <p>
+                            <a href="https://www.linkedin.com/in/mandla-jahnavi-104a80271/" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline">linkedin.com/in/mandla-jahnavi-104a80271</a> |
+                            <a href="https://github.com/jahnavimandla/" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline">github.com/jahnavimandla</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Summary</h2>
+                    <p class="text-slate-700">
+                        Java Full Stack Developer skilled in Core Java, JDBC, Servlets, JSP, Spring Boot, Hibernate (JPA), and MySQL with a strong foundation in MVC architecture. Experienced in building end-to-end web applications, designing relational databases, and developing responsive user interfaces using HTML, CSS, and JavaScript. Adept at debugging, API integration, and writing clean, maintainable code.
+                    </p>
+                </div>
+
+                <!-- Technical Skills -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-700">
+                        <p><strong>Programming Languages:</strong> Core Java (OOP, Collections, Exception Handling), Python, SQL</p>
+                        <p><strong>Backend & Frameworks:</strong> Spring Boot, Hibernate (JPA), JDBC, Servlets, JSP, MVC Architecture</p>
+                        <p><strong>Frontend & Web Technologies:</strong> HTML5, CSS3, JavaScript, Responsive UI Design</p>
+                        <p><strong>Databases & Developer Tools:</strong> MySQL, MySQL Connector/J, Git, GitHub, Eclipse IDE, VS Code</p>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Experience</h2>
+                    <div class="flex justify-between font-semibold text-slate-900">
+                        <span>Java Full Stack Developer Intern — Tap Academy</span>
+                        <span>Jan 2025 – Present</span>
+                    </div>
+                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                        <li>Designed and developed dynamic full-stack web applications using Core Java, Spring Boot, Hibernate, HTML, CSS, JavaScript, and MySQL.</li>
+                        <li>Built and integrated RESTful APIs and backend services following MVC architectural patterns to connect responsive front-end interfaces with relational databases.</li>
+                        <li>Optimized SQL queries and relational database schemas to improve data retrieval efficiency and application reliability.</li>
+                        <li>Strengthened debugging, unit testing, and problem-solving skills through hands-on full-stack development sprints and continuous coding practice.</li>
+                    </ul>
+                </div>
+
+                <!-- Projects -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Projects</h2>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex flex-wrap justify-between font-semibold text-slate-900">
+                                <span>Food Delivery Application (Swiggy Clone)</span>
+                                <span class="text-xs font-medium text-slate-600">Java, Spring Boot, Hibernate, MySQL, HTML, CSS, JS</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                                <li>Engineered a multi-role full-stack food delivery platform supporting Customer, Restaurant, Delivery Partner, and Admin workflows.</li>
+                                <li>Implemented customer features including restaurant browsing, menu filtering, cart management, order placement, online payments, and real-time order tracking.</li>
+                                <li>Built dedicated dashboards for restaurant partners to manage menus and order statuses, delivery partners to accept orders and update transit progress, and admins to oversee users, orders, and platform analytics.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap justify-between font-semibold text-slate-900">
+                                <span>Enhancing Cyber Resilience in Distribution Systems</span>
+                                <span class="text-xs font-medium text-slate-600">Python, Machine Learning, Smart Grid Security</span>
+                            </div>
+                            <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                                <li>Developed a machine learning-based anomaly detection framework to protect modern power distribution systems and SCADA networks against cyberattacks.</li>
+                                <li>Trained classification models to distinguish malicious cyber intrusions from natural system faults with high accuracy.</li>
+                                <li>Implemented real-time threat alerting mechanisms to enhance grid reliability, minimize system downtime, and improve operational resilience.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education (Updated B.Sc. to Jun 2019 – Mar 2022) -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h2>
+                    <div class="space-y-1 text-slate-700">
+                        <div class="flex justify-between">
+                            <span><strong>Master of Computer Applications (MCA)</strong> — Annamacharya PG College of Computer Studies (JNTU) | CGPA: 8.62</span>
+                            <span>Sep 2022 – Jan 2024</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span><strong>Bachelor of Science (B.Sc.)</strong> — Sri Krishnadevaraya University | CGPA: 8.92</span>
+                            <span>Jun 2019 – Mar 2022</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1">Additional Information</h2>
+                    <p class="text-slate-700"><strong>Interests:</strong> Web Designing, UI/UX & Digital Graphic Layout, Exploring Emerging Technologies</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Icons, Mobile Navigation & Resume Modal -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Resume Modal Controls
+        const resumeModal = document.getElementById('resume-modal');
+
+        function openResumeModal() {
+            resumeModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeResumeModal() {
+            resumeModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside dialog card
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) {
+                closeResumeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !resumeModal.classList.contains('hidden')) {
+                closeResumeModal();
+            }
+        });
+    </script>
+</body>
+</html>
